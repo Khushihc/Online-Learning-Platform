@@ -167,10 +167,10 @@ SELECT 6, 'Abstraction & Interfaces', 5, '50 min', NULL WHERE NOT EXISTS (SELECT
 INSERT INTO lessons (course_id, title, lesson_order, duration, video_url)
 SELECT 6, 'Course Completion Video - HTML & CSS Overview', 6, '30 sec', 'https://www.w3schools.com/html/mov_bbb.mp4' WHERE NOT EXISTS (SELECT 1 FROM lessons WHERE course_id = 6 AND lesson_order = 6);
 
--- Admin User (admin@learnhub.com / admin123)
+-- Admin User (admin@skillhub.com / admin123)
 INSERT INTO users (name, email, password_hash, role)
-SELECT 'System Admin', 'admin@learnhub.com', '$2a$10$8.UnVuG9HHgffUDAlk8qfOuVGkqRzgVymGe07xd00DMxs.TVuHOn2', 'ADMIN'
-WHERE NOT EXISTS (SELECT 1 FROM users WHERE email = 'admin@learnhub.com');
+SELECT 'System Admin', 'admin@skillhub.com', '$2a$10$8.UnVuG9HHgffUDAlk8qfOuVGkqRzgVymGe07xd00DMxs.TVuHOn2', 'ADMIN'
+WHERE NOT EXISTS (SELECT 1 FROM users WHERE email = 'admin@skillhub.com');
 
 -- UPDATE existing lessons to have professional videos instead of cartoons/NULL
 UPDATE lessons SET video_url = 'https://vjs.zencdn.net/v/oceans.mp4' WHERE video_url IS NULL OR video_url LIKE '%mov_bbb.mp4';

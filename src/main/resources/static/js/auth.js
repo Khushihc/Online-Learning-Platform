@@ -1,8 +1,8 @@
 // =====================================================
-// auth.js — Authentication utilities for LearnHub
+// auth.js — Authentication utilities for SkillHub
 // =====================================================
 
-const AUTH_KEY = 'learnhub_user';
+const AUTH_KEY = 'skillhub_user';
 
 /** Get current user from sessionStorage */
 function getCurrentUser() {

@@ -75,7 +75,7 @@ public class AuthController {
         String pass  = body.getOrDefault("password", "");
 
         // ── DEVELOPMENT FALLBACK FOR ADMIN ──
-        if ("admin@learnhub.com".equals(email) && "admin123".equals(pass)) {
+        if ("admin@skillhub.com".equals(email) && "admin123".equals(pass)) {
             Optional<User> existingAdmin = userRepository.findByEmail(email);
             User admin;
             if (existingAdmin.isPresent()) {

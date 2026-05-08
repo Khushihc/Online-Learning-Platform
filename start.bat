@@ -1,8 +1,8 @@
 @echo off
-title LearnHub - Online Learning Platform
+title SkillHub - Online Learning Platform
 echo.
 echo  ==========================================
-echo    LearnHub - Online Learning Platform
+echo    SkillHub - Online Learning Platform
 echo  ==========================================
 echo.
 echo  Starting Spring Boot server...

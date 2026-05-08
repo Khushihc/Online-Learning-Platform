@@ -29,7 +29,7 @@ async function loadCourseDetail() {
     currentEnrollmentId = data.enrollmentId || null;
 
     // Update document title
-    document.title = `${course.title} — LearnHub`;
+    document.title = `${course.title} — SkillHub`;
 
     renderCourseHero(course, data);
     renderLessons(data);

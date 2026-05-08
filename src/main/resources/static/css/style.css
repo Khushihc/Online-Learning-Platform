@@ -1,14 +1,14 @@
 /* =====================================================
-   Online Learning Platform - Global Stylesheet
+   SkillHub - Global Stylesheet
    ===================================================== */
 
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
 
 /* ---- CSS Variables / Design Tokens ---- */
 :root {
-  --primary: #4f46e5;
-  --primary-dark: #3730a3;
-  --primary-light: #818cf8;
+  --primary: #8b5cf6;
+  --primary-dark: #7c3aed;
+  --primary-light: #a78bfa;
   --secondary: #64748b;
   --accent: #06b6d4;
   --accent2: #10b981;
@@ -21,29 +21,29 @@
   --color-violet: #8b5cf6;
   --color-cyan: #06b6d4;
 
-  --bg: #ffffff;
-  --bg2: #f8fafc;
-  --bg3: #f1f5f9;
-  --card-bg: #ffffff;
-  --card-hover: #f5f3ff;
+  --bg: #0b0e14;
+  --bg2: #151921;
+  --bg3: #1e2530;
+  --card-bg: #151921;
+  --card-hover: #1e2530;
 
-  --text: #1e1b4b;
-  --text-muted: #475569;
-  --text-dim: #94a3b8;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --text-dim: #475569;
 
-  --border: #e2e8f0;
-  --border-light: #f1f5f9;
+  --border: #1e2530;
+  --border-light: #151921;
 
-  --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
-  --shadow-card: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-  --shadow-glow: none;
+  --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.5), 0 2px 4px -2px rgb(0 0 0 / 0.5);
+  --shadow-card: 0 20px 25px -5px rgb(0 0 0 / 0.6), 0 10px 10px -5px rgb(0 0 0 / 0.6);
+  --shadow-glow: 0 0 20px rgba(139, 92, 246, 0.2);
 
-  --radius: 6px;
-  --radius-sm: 4px;
+  --radius: 12px;
+  --radius-sm: 8px;
   --radius-pill: 999px;
 
-  --transition: 0.2s ease;
-  --nav-height: 64px;
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --nav-height: 72px;
 }
 
 /* ---- Reset ---- */
@@ -73,7 +73,8 @@ button { cursor: pointer; font-family: inherit; border: none; outline: none; }
   position: fixed;
   top: 0; left: 0; right: 0;
   height: var(--nav-height);
-  background: #ffffff;
+  background: rgba(11, 14, 20, 0.85);
+  backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
   display: flex;
   align-items: center;
@@ -82,7 +83,7 @@ button { cursor: pointer; font-family: inherit; border: none; outline: none; }
   z-index: 1000;
   transition: all var(--transition);
 }
-.navbar.scrolled { box-shadow: var(--shadow); }
+.navbar.scrolled { background: var(--bg); box-shadow: var(--shadow-card); }
 
 .nav-logo {
   display: flex;
@@ -112,7 +113,7 @@ button { cursor: pointer; font-family: inherit; border: none; outline: none; }
 .nav-links a:hover,
 .nav-links a.active {
   color: var(--primary);
-  background: #f5f3ff;
+  background: rgba(139, 92, 246, 0.1);
 }
 
 .nav-links a.active {
@@ -132,7 +133,7 @@ button { cursor: pointer; font-family: inherit; border: none; outline: none; }
 .nav-cta:hover {
   background: var(--primary-dark) !important;
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3) !important;
+  box-shadow: 0 4px 12px rgba(139, 92, 246, 0.4) !important;
 }
 
 .hamburger { display: none; flex-direction: column; gap: 5px; background: none; padding: 6px; }
@@ -205,7 +206,7 @@ button { cursor: pointer; font-family: inherit; border: none; outline: none; }
 .hero-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
 
 .btn-primary {
-  background: var(--accent);
+  background: var(--primary);
   color: #fff;
   padding: 12px 28px;
   border-radius: var(--radius-sm);
@@ -224,7 +225,7 @@ button { cursor: pointer; font-family: inherit; border: none; outline: none; }
 }
 
 .btn-secondary {
-  background: #fff;
+  background: rgba(255, 255, 255, 0.05);
   color: var(--text);
   padding: 12px 28px;
   border-radius: var(--radius-sm);
@@ -336,8 +337,8 @@ button { cursor: pointer; font-family: inherit; border: none; outline: none; }
   position: absolute;
   top: 12px;
   left: 12px;
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.95);
+  backdrop-filter: blur(8px);
   border: 1px solid var(--border);
   color: var(--primary);
   font-size: 0.7rem;
@@ -421,7 +422,7 @@ button { cursor: pointer; font-family: inherit; border: none; outline: none; }
   font-weight: 600;
   font-size: 0.88rem;
   background: var(--primary);
-  color: #fff;
+  color: #ffffff;
   transition: all var(--transition);
   display: flex;
   align-items: center;

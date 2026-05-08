@@ -29,7 +29,7 @@ async function loadCourseDetail() {
     currentEnrollmentId = data.enrollmentId || null;
 
     // Update document title
-    document.title = `${course.title} — LearnHub`;
+    document.title = `${course.title} — SkillHub`;
 
     renderCourseHero(course, data);
     renderLessons(data);
@@ -82,7 +82,7 @@ function updateEnrollButton(enrolled, progressPercent, totalLessons) {
   const progressSection = document.getElementById('progressSection');
 
   if (enrolled) {
-    btn.innerHTML = 'Already Enrolled';
+    btn.innerHTML = '✅ Already Enrolled';
     btn.classList.add('enrolled');
     btn.disabled = true;
     msg.textContent = 'You are enrolled. Complete lessons below to track progress!';
@@ -90,7 +90,7 @@ function updateEnrollButton(enrolled, progressPercent, totalLessons) {
     progressSection.classList.remove('hidden');
     updateProgressUI(progressPercent, 0, totalLessons);
   } else {
-    btn.innerHTML = 'Enroll Now — It\'s Free';
+    btn.innerHTML = '🚀 Enroll Now — It\'s Free';
     btn.classList.remove('enrolled');
     btn.disabled = false;
     msg.textContent = 'Free enrollment. Start learning immediately.';
@@ -121,9 +121,9 @@ function renderLessons(data) {
 function buildLessonItem(lesson, completed, enrolled) {
   const completedClass = completed ? 'completed' : '';
   const checkIcon = completed ? '✓' : '';
-  const statusText = completed ? '<span class="lesson-status"> Completed</span>' : '';
+  const statusText = completed ? '<span class="lesson-status">✅ Completed</span>' : '';
   const videoIcon = lesson.videoUrl ? '🎬 ' : '';
-
+  
   // Status is now read-only. Completion is triggered by the video at the end of the course.
   return `
     <div class="lesson-item ${completedClass}" id="lesson-item-${lesson.id}">
@@ -158,7 +158,7 @@ function playLessonVideo(lessonId) {
   title.textContent = lesson.title;
   video.src = lesson.videoUrl;
   section.classList.remove('hidden');
-
+  
   // Scroll to video
   section.scrollIntoView({ behavior: 'smooth', block: 'center' });
 
@@ -167,17 +167,17 @@ function playLessonVideo(lessonId) {
   // Automatic completion when video ends
   video.onended = async () => {
     const isLastLesson = lesson.lessonOrder === lessons.length;
-
+    
     if (isLastLesson) {
       showToast('Final video finished! Completing course... 🏆', 'success');
     } else {
       showToast(`'${lesson.title}' completed! 🎉`, 'success');
     }
-
+    
     try {
       if (isLastLesson) {
         // Mark ALL lessons in this course as complete to finish the course instantly
-        const completionPromises = lessons.map(l =>
+        const completionPromises = lessons.map(l => 
           apiPost(`/lessons/${l.id}/complete`, { enrollmentId: currentEnrollmentId })
         );
         await Promise.all(completionPromises);
@@ -187,12 +187,12 @@ function playLessonVideo(lessonId) {
         await apiPost(`/lessons/${lessonId}/complete`, { enrollmentId: currentEnrollmentId });
         completedLessonIds.add(lessonId);
       }
-
+      
       refreshLessonUI();
-
+      
       const percent = Math.round((completedLessonIds.size / lessons.length) * 100);
       updateProgressUI(percent, completedLessonIds.size, lessons.length);
-
+      
       if (percent === 100) {
         showCertificateLink();
         showToast('🏆 Course 100% complete! Congratulations!', 'success');
@@ -222,7 +222,7 @@ async function loadLessonProgress() {
       progressList.filter(lp => lp.completed).map(lp => lp.lessonId)
     );
     refreshLessonUI();
-
+    
     const percent = Math.round((completedLessonIds.size / lessons.length) * 100);
     updateProgressUI(
       percent,
@@ -243,7 +243,7 @@ function showCertificateLink() {
   const btn = document.getElementById('enrollBtn');
   // Get course title from current UI
   const courseTitle = document.getElementById('detailTitle').textContent;
-
+  
   btn.innerHTML = '🏆 Claim Certificate';
   btn.disabled = false;
   btn.classList.remove('enrolled');

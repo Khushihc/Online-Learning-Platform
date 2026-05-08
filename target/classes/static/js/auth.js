@@ -1,8 +1,8 @@
 // =====================================================
-// auth.js — Authentication utilities for LearnHub
+// auth.js — Authentication utilities for SkillHub
 // =====================================================
 
-const AUTH_KEY = 'learnhub_user';
+const AUTH_KEY = 'skillhub_user';
 
 /** Get current user from sessionStorage */
 function getCurrentUser() {
@@ -64,7 +64,7 @@ async function initNavAuth() {
       if (user.role === 'ADMIN') {
         const liAdmin = document.createElement('li');
         liAdmin.className = 'nav-auth-item';
-        liAdmin.innerHTML = `<a href="admin.html"> Admin</a>`;
+        liAdmin.innerHTML = `<a href="admin.html">⚙️ Admin</a>`;
         navLinks.appendChild(liAdmin);
       }
 
@@ -115,7 +115,7 @@ async function requireAdmin() {
 
 // Expose globally
 window.handleLogout = handleLogout;
-window.requireAuth = requireAuth;
+window.requireAuth  = requireAuth;
 window.requireAdmin = requireAdmin;
-window.initNavAuth = initNavAuth;
+window.initNavAuth  = initNavAuth;
 window.getCurrentUser = getCurrentUser;
